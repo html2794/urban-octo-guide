@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тепло и Тесто — Курс домашней выпечки</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2E9DD',
+            latte: '#E6D7C3',
+            caramel: '#C47D4E',
+            cinnamon: '#9E5831',
+            espresso: '#3B281E',
+            cocoa: '#6E5548',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #3B281E;
+    }
+    .soft-shadow {
+      box-shadow: 0 12px 32px -8px rgba(59, 40, 30, 0.08);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-caramel/20 selection:text-espresso">
+
+  <!-- Навигация -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-latte/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-caramel/15 flex items-center justify-center text-caramel text-lg">🥐</span>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-espresso">Тепло и Тесто</span>
+      </a>
+
+      <!-- Десктоп меню -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cocoa">
+        <a href="#about" class="hover:text-caramel transition-colors">О курсе</a>
+        <a href="#recipes" class="hover:text-caramel transition-colors">Бесплатные рецепты</a>
+        <a href="#reviews" class="hover:text-caramel transition-colors">Отзывы</a>
+        <a href="#pricing" class="hover:text-caramel transition-colors">Тарифы</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#apply" class="px-5 py-2.5 rounded-full bg-caramel text-white text-sm font-medium hover:bg-cinnamon transition-all shadow-sm hover:shadow">
+          Оставить заявку
+        </a>
+      </div>
+
+      <!-- Кнопка мобильного меню -->
+      <button id="mobile-menu-btn" aria-label="Открыть меню" class="md:hidden p-2 rounded-xl text-espresso hover:bg-sand transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-latte px-4 pt-2 pb-6 space-y-3">
+      <a href="#about" class="block py-2 text-base font-medium text-espresso hover:text-caramel">О курсе</a>
+      <a href="#recipes" class="block py-2 text-base font-medium text-espresso hover:text-caramel">Бесплатные рецепты</a>
+      <a href="#reviews" class="block py-2 text-base font-medium text-espresso hover:text-caramel">Отзывы</a>
+      <a href="#pricing" class="block py-2 text-base font-medium text-espresso hover:text-caramel">Тарифы</a>
+      <a href="#apply" class="block text-center mt-3 px-5 py-3 rounded-full bg-caramel text-white font-medium">
+        Оставить заявку
+      </a>
+    </div>
+  </header>
+
+  <!-- Главный экран (Hero) -->
+  <section class="pt-12 pb-20 md:pt-20 md:pb-28 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand text-cinnamon text-xs font-semibold tracking-wide uppercase">
+          <span>Домашняя пекарня с нуля</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] text-espresso">
+          Красивая выпечка дома — <span class="italic font-normal text-caramel">просто и с душой</span>
+        </h1>
+        <p class="text-base sm:text-lg text-cocoa leading-relaxed max-w-xl">
+          Пошаговый онлайн-курс для новичков и тех, кто хочет печь воздушные булочки, нежные бисквиты и хрустящие тарты на обычной домашней кухне без сложного инвентаря.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#pricing" class="px-7 py-3.5 rounded-full bg-caramel text-white font-medium hover:bg-cinnamon transition-all shadow-md hover:shadow-lg">
+            Выбрать тариф
+          </a>
+          <a href="#recipes" class="px-7 py-3.5 rounded-full bg-sand text-espresso font-medium hover:bg-latte/70 transition-colors">
+            Попробовать бесплатно
+          </a>
+        </div>
+        <div class="pt-4 flex items-center gap-6 text-sm text-cocoa border-t border-latte/60 max-w-md">
+          <div>
+            <span class="block font-serif text-2xl font-bold text-espresso">18 уроков</span>
+            <span>с подробным видео</span>
+          </div>
+          <div class="w-px h-8 bg-latte"></div>
+          <div>
+            <span class="block font-serif text-2xl font-bold text-espresso">98%</span>
+            <span>получается с 1-го раза</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-[2rem] overflow-hidden soft-shadow aspect-[4/3] bg-sand">
+          <img 
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" 
+            alt="Свежая домашняя выпечка на деревянном столе" 
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <!-- Декоративная плашка -->
+        <div class="hidden sm:flex items-center gap-3.5 bg-cream/95 backdrop-blur p-4 rounded-2xl soft-shadow border border-latte/60 absolute -bottom-6 -left-6 max-w-xs">
+          <div class="w-12 h-12 rounded-xl bg-sand flex items-center justify-center text-2xl shrink-0">🥖</div>
+          <div>
+            <p class="text-sm font-semibold text-espresso">Без страха перед тестом</p>
+            <p class="text-xs text-cocoa">Объясняем температуру, влажность и текстуру простыми словами</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О курсе и программа -->
+  <section id="about" class="py-20 bg-sand/50 px-4 sm:px-6 border-y border-latte/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-14">
+        <span class="text-xs font-semibold uppercase tracking-widest text-caramel">О курсе</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Создан для тех, кто любит уют на кухне</h2>
+        <p class="text-cocoa text-base">Мы убрали сложные кондитерские термины и собрали проверенные рецепты, которые украсят семейные завтраки и праздники.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <div class="bg-cream p-7 rounded-3xl soft-shadow border border-latte/40">
+          <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-xl mb-5">🌾</div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Доступные продукты</h3>
+          <p class="text-sm text-cocoa leading-relaxed">Мука, сливочное масло, яйца и сезонные ягоды из ближайшего магазина — никаких редких ингредиентов.</p>
+        </div>
+        <div class="bg-cream p-7 rounded-3xl soft-shadow border border-latte/40">
+          <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-xl mb-5">✨</div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Эстетика подачи</h3>
+          <p class="text-sm text-cocoa leading-relaxed">Научим красиво заплетать косы, делать аккуратные надрезы и декорировать десерты как из кофейни.</p>
+        </div>
+        <div class="bg-cream p-7 rounded-3xl soft-shadow border border-latte/40">
+          <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-xl mb-5">🤍</div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Поддержка кураторов</h3>
+          <p class="text-sm text-cocoa leading-relaxed">Разберём фото вашего теста на любом этапе и подскажем, как адаптировать рецепт под вашу духовку.</p>
+        </div>
+      </div>
+
+      <!-- Интерактивная программа -->
+      <div class="bg-cream rounded-3xl p-6 sm:p-10 soft-shadow border border-latte/50 max-w-4xl mx-auto">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-center mb-8">Программа обучения</h3>
+        <div class="space-y-3" id="modules-list">
+          <!-- Модуль 1 -->
+          <div class="border border-latte rounded-2xl overflow-hidden">
+            <button onclick="toggleModule(0)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-cream hover:bg-sand/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-cinnamon">Модуль 1</span>
+                <span class="font-semibold text-espresso">База: инвентарь, мука и секреты духовки</span>
+              </div>
+              <span class="text-caramel text-xl font-light module-icon">+</span>
+            </button>
+            <div class="module-content hidden px-5 pb-4 pt-1 text-sm text-cocoa space-y-1.5 border-t border-latte/40">
+              <p>• Как выбрать правильную муку, дрожжи и сливочное масло.</p>
+              <p>• Настройка режимов обычной домашней духовки для ровного румянца.</p>
+              <p>• Практика: воздушные молочные булочки к завтраку.</p>
+            </div>
+          </div>
+
+          <!-- Модуль 2 -->
+          <div class="border border-latte rounded-2xl overflow-hidden">
+            <button onclick="toggleModule(1)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-cream hover:bg-sand/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-cinnamon">Модуль 2</span>
+                <span class="font-semibold text-espresso">Сдобная и ароматная дрожжевая выпечка</span>
+              </div>
+              <span class="text-caramel text-xl font-light module-icon">+</span>
+            </button>
+            <div class="module-content hidden px-5 pb-4 pt-1 text-sm text-cocoa space-y-1.5 border-t border-latte/40">
+              <p>• Мягкие синнабоны с корицей и сливочным кремом.</p>
+              <p>• Плетёная бриошь с шоколадом и орехами.</p>
+              <p>• Пироги с сочной ягодной и яблочной начинкой, которая не вытекает.</p>
+            </div>
+          </div>
+
+          <!-- Модуль 3 -->
+          <div class="border border-latte rounded-2xl overflow-hidden">
+            <button onclick="toggleModule(2)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-cream hover:bg-sand/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-cinnamon">Модуль 3</span>
+                <span class="font-semibold text-espresso">Песочное тесто, тарты и галетки</span>
+              </div>
+              <span class="text-caramel text-xl font-light module-icon">+</span>
+            </button>
+            <div class="module-content hidden px-5 pb-4 pt-1 text-sm text-cocoa space-y-1.5 border-t border-latte/40">
+              <p>• Рассыпчатое песочное тесто без трещин и усадки.</p>
+              <p>• Французская галета с персиками и миндальным кремом франжипан.</p>
+              <p>• Лимонный тарт с нежной меренгой.</p>
+            </div>
+          </div>
+
+          <!-- Модуль 4 -->
+          <div class="border border-latte rounded-2xl overflow-hidden">
+            <button onclick="toggleModule(3)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-cream hover:bg-sand/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-cinnamon">Модуль 4</span>
+                <span class="font-semibold text-espresso">Нежные бисквиты, кексы и красивый декор</span>
+              </div>
+              <span class="text-caramel text-xl font-light module-icon">+</span>
+            </button>
+            <div class="module-content hidden px-5 pb-4 pt-1 text-sm text-cocoa space-y-1.5 border-t border-latte/40">
+              <p>• Влажный морковный торт с пряностями и кремом чиз.</p>
+              <p>• Мраморный кекс с хрустящей шоколадной глазурью.</p>
+              <p>• Эстетичное оформление: работа с насадками, ягодами и живыми травами.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бесплатные рецепты -->
+  <section id="recipes" class="py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-caramel">Попробуйте прямо сейчас</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2">Бесплатные рецепты из нашей книги</h2>
+        </div>
+        <p class="text-sm text-cocoa max-w-md">Нажмите на любой рецепт, чтобы открыть список ингредиентов и пошаговое приготовление.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Карточка рецепта 1 -->
+        <article class="bg-white rounded-3xl overflow-hidden soft-shadow border border-latte/40 flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-sand">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Булочки с корицей" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-cocoa mb-2">
+                <span>⏱ 1 ч 40 мин</span>
+                <span>•</span>
+                <span>Лёгкий уровень</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Улитки с корицей и тростниковым сахаром</h3>
+              <p class="text-sm text-cocoa mb-5">Мягчайшее тесто на тёплом молоке и ароматная карамельная начинка.</p>
+            </div>
+            <button onclick="openRecipe(0)" class="w-full py-3 rounded-2xl bg-sand text-espresso font-medium text-sm hover:bg-caramel hover:text-white transition-colors">
+              Читать рецепт
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка рецепта 2 -->
+        <article class="bg-white rounded-3xl overflow-hidden soft-shadow border border-latte/40 flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-sand">
+            <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80" alt="Ягодная галета" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-cocoa mb-2">
+                <span>⏱ 50 мин</span>
+                <span>•</span>
+                <span>Без формы</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Хрустящая галета со сливами и тимьяном</h3>
+              <p class="text-sm text-cocoa mb-5">Открытый деревенский пирог, который всегда выглядит эффектно на столе.</p>
+            </div>
+            <button onclick="openRecipe(1)" class="w-full py-3 rounded-2xl bg-sand text-espresso font-medium text-sm hover:bg-caramel hover:text-white transition-colors">
+              Читать рецепт
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка рецепта 3 -->
+        <article class="bg-white rounded-3xl overflow-hidden soft-shadow border border-latte/40 flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-sand">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80" alt="Лимонный кекс" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-cocoa mb-2">
+                <span>⏱ 1 час</span>
+                <span>•</span>
+                <span>К вечернему чаю</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Нежный лимонный кекс с сахарной глазурью</h3>
+              <p class="text-sm text-cocoa mb-5">Влажный мякиш с яркой цитрусовой ноткой и хрустящей корочкой.</p>
+            </div>
+            <button onclick="openRecipe(2)" class="w-full py-3 rounded-2xl bg-sand text-espresso font-medium text-sm hover:bg-caramel hover:text-white transition-colors">
+              Читать рецепт
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="py-20 bg-sand/50 px-4 sm:px-6 border-y border-latte/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-widest text-caramel">Истории учеников</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2">Вдохновляющие результаты с первой недели</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-cream p-7 rounded-3xl soft-shadow border border-latte/40 flex flex-col justify-between">
+          <p class="text-sm text-espresso leading-relaxed mb-6">
+            «Раньше я боялась дрожжевого теста как огня. На второй неделе курса испекла бриошь, и муж спросил, из какой пекарни я её принесла! Объяснения максимально спокойные и понятные».
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-latte/50">
+            <div class="w-10 h-10 rounded-full bg-caramel/20 text-cinnamon font-serif font-bold flex items-center justify-center">А</div>
+            <div>
+              <p class="text-sm font-semibold text-espresso">Алина, 29 лет</p>
+              <p class="text-xs text-cocoa">Новичок на кухне</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream p-7 rounded-3xl soft-shadow border border-latte/40 flex flex-col justify-between">
+          <p class="text-sm text-espresso leading-relaxed mb-6">
+            «Обожаю эстетику красивых завтраков. Уроки по декору тартов и кексов полностью изменили мою подачу. Теперь каждые выходные пеку что-то новое вместе с дочкой».
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-latte/50">
+            <div class="w-10 h-10 rounded-full bg-caramel/20 text-cinnamon font-serif font-bold flex items-center justify-center">М</div>
+            <div>
+              <p class="text-sm font-semibold text-espresso">Марина, 34 года</p>
+              <p class="text-xs text-cocoa">Лю
